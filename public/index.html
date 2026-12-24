@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolCard Studio — Solana Virtual Card Checkout (Vibed White-Label API)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">SC</div>
+        <div>
+          <h1>SolCard Studio <span class="tag">Vibed Cards API</span></h1>
+          <p>Instant Solana USDC Virtual Card Checkout, 3DS OTP &amp; Creator Fee Dashboard</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-box">
+          <span>Sandbox USDC</span>
+          <strong id="balanceStat">$1,000.00</strong>
+        </div>
+        <div class="stat-box">
+          <span>Creator Fee Earned</span>
+          <strong id="feeStat" class="green">$0.00</strong>
+        </div>
+        <span id="modePill" class="pill">Local Vibed Sandbox</span>
+        <button id="resetBtn" class="btn btn-ghost" type="button">Reset Sandbox</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Left: Create Solana Pay Checkout for a Virtual Card -->
+      <section class="card">
+        <div class="card-head">
+          <h2>1. Issue a Branded Virtual Card</h2>
+          <span class="sub">POST /api/v1/payments</span>
+        </div>
+
+        <form id="checkoutForm" class="form">
+          <label>
+            <span>Virtual Card Label</span>
+            <input id="cardLabel" type="text" value="Solana AI &amp; Cloud Virtual Card" required />
+          </label>
+
+          <div class="row-2">
+            <label>
+              <span>Load Amount (USDC)</span>
+              <input id="amountUsdc" type="number" min="5" max="500" step="1" value="50" required />
+            </label>
+            <label>
+              <span>Your Brand Fee (0%–3%)</span>
+              <input id="feePercent" type="number" min="0" max="3" step="0.5" value="1.5" required />
+            </label>
+          </div>
+
+          <div class="calc-box">
+            <div><span>Virtual Card Load</span><strong id="calcLoad">$50.00 USDC</strong></div>
+            <div><span>Your Custom Fee</span><strong id="calcFee" class="green">$0.75 USDC</strong></div>
+            <div class="calc-total"><span>User Pays via Solana Pay</span><strong id="calcTotal">$50.75 USDC</strong></div>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Generate Solana Pay Checkout Link</button>
+        </form>
+
+        <div id="pendingBox" class="pending-box hidden">
+          <div class="pending-head">
+            <strong>Pending Solana Pay Checkout</strong>
+            <span id="pendingId" class="mono"></span>
+          </div>
+          <code id="solanaPayUrl" class="pay-url"></code>
+          <button id="simulatePayBtn" class="btn btn-accent" type="button">Simulate Solana USDC Payment (Sandbox)</button>
+        </div>
+
+        <div class="webhook-panel">
+          <div class="card-head">
+            <h3>Signed Webhook Feed (HMAC-SHA256)</h3>
+            <span class="sub">X-Vibed-Signature</span>
+          </div>
+          <ul id="webhookList" class="webhook-list">
+            <li class="muted">Issue a virtual card to see verified webhook events here.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right: Issued Virtual Cards & Controls -->
+      <section class="card">
+        <div class="card-head">
+          <h2>2. Active Virtual Cards</h2>
+          <span class="sub">Reveal • Top-Up • Freeze • 3DS OTP • Apple/Google Pay</span>
+        </div>
+
+        <div id="cardsEmpty" class="empty">
+          No virtual cards issued yet. Generate a Solana Pay checkout on the left and click <strong>Simulate Solana USDC Payment</strong> to mint your first virtual card!
+        </div>
+
+        <div id="cardsList" class="cards-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Built for <strong>Vibed Cards Hackathon ($25,000 USDC — Cards Track)</strong></span>
+      <span>Server-side <code>VIBED_API_KEY</code> + <code>Idempotency-Key</code> + HMAC Webhooks • MIT License</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
